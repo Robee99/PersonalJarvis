@@ -260,8 +260,11 @@ dev = [
     # Pull the runtime extras the test suite exercises. The local-voice + desktop
     # packages were base dependencies until the cloud-first split; tests still
     # construct them, so the dev/CI environment keeps them via this self-reference
-    # while the base install stays lean.
-    "personal-jarvis[desktop,local-voice]",
+    # while the base install stays lean. Telephony is here because the test
+    # suite imports twilio directly (tests/unit/telephony/) and CI installs
+    # ``.[dev,telephony]`` — without it a ``.[dev]``-only checkout fails
+    # collection on those files.
+    "personal-jarvis[desktop,local-voice,telephony]",
     "pytest>=8.3",
     "pytest-asyncio>=0.24",
     "pytest-cov>=6.0",

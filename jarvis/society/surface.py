@@ -198,9 +198,14 @@ def agent_id_of(session_id: str) -> str | None:
     return agent_id or None
 
 
-def _vault_root(cfg: Any) -> Path:
-    """The vault the agent writes into (one resolver: ``memory.resolve_society_vault``)."""
-    return resolve_society_vault(cfg)
+def _vault_root(cfg: Any) -> Path | None:
+    """The vault the agent writes into (one resolver: ``memory.resolve_society_vault``).
+
+    ``None`` when there is no config at all: a standalone runtime then resolves
+    through ``SocietyMemory.root``, which isolates to its own data dir instead
+    of falling back to the repo's wiki vault (test pollution / wrong-vault bug).
+    """
+    return resolve_society_vault(cfg) if cfg is not None else None
 
 
 def capability_epoch(catalog: list[CapabilityRow]) -> str:

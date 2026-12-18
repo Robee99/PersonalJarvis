@@ -121,7 +121,7 @@ Write-Output $summary
     path = tmp_path / "driver.ps1"
     path.write_text(driver, encoding="utf-8")
     result = subprocess.run(
-        [powershell, "-NoProfile", "-File", str(path)],
+        [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(path)],
         capture_output=True,
         text=True,
         timeout=30,
@@ -238,7 +238,7 @@ Write-Output "FOUND=$($probe.Compatible);VERSION=$($probe.Version)"
     path.write_text(driver, encoding="utf-8")
     env = dict(os.environ, JARVIS_TEST_PYTHON=sys.executable)
     result = subprocess.run(
-        [powershell, "-NoProfile", "-File", str(path)],
+        [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(path)],
         env=env,
         capture_output=True,
         text=True,
@@ -268,7 +268,7 @@ Write-Output "ACCEPTED=$accepted"
     path = tmp_path / "redirected-input.ps1"
     path.write_text(driver, encoding="utf-8")
     result = subprocess.run(
-        [powershell, "-NoProfile", "-File", str(path)],
+        [powershell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(path)],
         stdin=subprocess.DEVNULL,
         capture_output=True,
         text=True,

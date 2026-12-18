@@ -278,6 +278,12 @@ def test_routine_approval_delegation_is_only_for_society(monkeypatch):
         jarvis_harness, "endpoint", lambda: "http://localhost:47821/api/control/mcp/"
     )
     for session_id in (None, "ordinary-chat"):
+        # The BLANKET approve (default_tools_approval_mode) is only for society
+        # seats, never an ordinary chat. The per-tool society_browser approval
+        # is deliberately NOT blanket: browser approvals route through Jarvis'
+        # executor and approval card on every chat, the root chat included
+        # (e4e56583), so this guard must not reject any approval_mode key.
         assert not any(
-            "approval_mode" in arg for arg in jarvis_harness.codex_config_args(session_id)
+            "default_tools_approval_mode" in arg
+            for arg in jarvis_harness.codex_config_args(session_id)
         )

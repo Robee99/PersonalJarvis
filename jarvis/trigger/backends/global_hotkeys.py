@@ -583,7 +583,9 @@ _VK_RMENU = 0xA5
 # Characters that sit on AltGr on every common AltGr layout (German ``@ € { \``,
 # French ``@ # {``, Nordic ``@ $ {`` …). A US layout types all of them without
 # Ctrl+Alt, so none of them reports that shift state there.
-_ALTGR_PROBE_CHARS = "@€{[]}\|~"
+# Raw string: ``\|`` is two probe characters (backslash, pipe — both AltGr
+# characters on German layouts), not an escape sequence.
+_ALTGR_PROBE_CHARS = r"@€{[]}\|~"
 _altgr_layout_cache: dict[int, bool] = {}
 
 
